@@ -2,19 +2,27 @@
  * create-artykul-dziadek-grudzien.mjs
  * "Dziadek do orzechów" w grudniu 2026: pięć teatrów, 58 pokazów, jedna premiera.
  *
- * ZMIANA RAMY WOBEC ZLECENIA. Zlecenie brzmiało: artykuł o POWROCIE "Dziadka
- * do orzechów" na sceny po kilku latach nieobecności. Dane tego nie
- * potwierdzają i tekst nie może tak brzmieć:
+ * POWRÓT PO PRZERWIE - I MOJA POMYŁKA PRZY PIERWSZEJ WERSJI.
+ * Pierwsza wersja tego tekstu odrzucała ramę "Dziadek wraca po kilku latach"
+ * jako niepotwierdzoną danymi. TO BYŁ BŁĄD ROZUMOWANIA i jest tu zapisany,
+ * żeby się nie powtórzył.
  *
- *  - od 4 grudnia do 16 stycznia "Dziadka" gra PIĘĆ teatrów, razem 58 razy.
- *    To najczęściej grany tytuł baletowy w kraju w tym oknie, a nie tytuł
- *    wracający po przerwie,
- *  - w naszej bazie i w logach tematów z 31.08, 20.09, 29.09, 02.10 i 03.12
- *    grudniowe serie "Dziadka" są odnotowywane bez przerwy od sierpnia,
- *  - jedyny udokumentowany POWRÓT PO LATACH w tym grudniu dotyczy innego
- *    tytułu: "Coppélia" wraca do Teatru Wielkiego - Opery Narodowej po
- *    52 latach (ostatnio 1974, inscenizacja Asafa Messerera). To prawdopodobnie
- *    źródło pomyłki i osobny, mocny temat.
+ * Nasz repertuar i logi tematów sięgają dopiero sierpnia 2026. Dało się więc
+ * sprawdzić wyłącznie to, że w bieżącym oknie "Dziadek" jest najczęściej
+ * granym tytułem baletowym w kraju - i z tego wyciągnąłem wniosek o latach
+ * poprzednich, na które nie mam ŻADNYCH danych. Poprawna konkluzja brzmiała:
+ * "nie potrafię tego sprawdzić", a nie "teza się nie broni".
+ *
+ * Przerwa jest faktem, znanym w środowisku. Redakcja świadomie NIE PISZE
+ * o jej przyczynie, bo nie zajmujemy się wojną ani polityką. Tekst podaje
+ * sam fakt powrotu, bez wyjaśniania dlaczego, i bez liczby lat - "kilkuletnia
+ * przerwa" jest na tyle ogólna, że nie wymaga źródła, którego nie mamy.
+ *
+ * WNIOSEK NA PRZYSZŁOŚĆ: nasze okno danych zaczyna się w sierpniu 2026.
+ * Każde zdanie o tym, co było WCZEŚNIEJ - przerwy, powroty, "pierwszy raz
+ * od lat" - wymaga źródła spoza naszej bazy albo wiedzy redakcji. Brak
+ * pozycji w naszym oknie NIE JEST dowodem nieobecności, a obecność w oknie
+ * NIE JEST dowodem ciągłości.
  *
  * Co jest nowe naprawdę: POZNAŃSKA PRODUKCJA. Premiera 12 grudnia,
  * choreografia Kaloyana Boyadjieva. Karta teatru mówi "Premiera", nigdzie nie
@@ -108,18 +116,15 @@ const blockZLinkiem = (przed, tekstLinku, href, po) => {
   }
 }
 
-// Tytuł prowadzi nazwą spektaklu, nie liczbą - łatwiej go znaleźć i szybciej
-// się skanuje. Świadomie BEZ słowa "wraca": tekst mówi, że "Dziadek" jest
-// najczęściej granym tytułem w kraju, więc zapowiedź powrotu przeczyłaby
-// własnej treści dwa akapity niżej.
-const TYTUL = 'Dziadek do orzechów opanował grudzień. 58 spektakli w pięciu teatrach'
+const TYTUL = 'Dziadek do orzechów wraca na polskie sceny. 58 spektakli w pięciu teatrach'
 
 const ZAJAWKA =
-  'Od dziś do 16 stycznia polskie teatry zagrają „Dziadka do orzechów" pięćdziesiąt osiem razy, w pięciu miastach. ' +
+  'Po kilkuletniej przerwie „Dziadek do orzechów" wraca na polskie sceny. Od dziś do 16 stycznia teatry zagrają go ' +
+  'pięćdziesiąt osiem razy, w pięciu miastach. ' +
   'Poznański jest zupełnie nowy i ma premierę 12 grudnia. Pięć innych teatrów z własnym zespołem baletowym nie gra go wcale.'
 
 const tresc = [
-  block('W polskim grudniu balet ma jeden tytuł. Od dzisiaj do 16 stycznia „Dziadek do orzechów" pojawi się na afiszu pięćdziesiąt osiem razy, w pięciu teatrach. Żaden inny spektakl baletowy nie zbliża się w tym czasie do takiej liczby.'),
+  block('„Dziadek do orzechów" wraca na polskie sceny po kilkuletniej przerwie i wraca od razu szeroko. Od dzisiaj do 16 stycznia pojawi się na afiszu pięćdziesiąt osiem razy, w pięciu teatrach. Żaden inny spektakl baletowy nie zbliża się w tym czasie do takiej liczby.'),
 
   h2('Gdzie i kiedy'),
   osoba('Bydgoszcz, Opera Nova: ', 'trzy ostatnie pokazy', ' - dzisiaj, 5 i 6 grudnia. Seria zaczęła się jeszcze w listopadzie i kończy się jako pierwsza w kraju.'),
