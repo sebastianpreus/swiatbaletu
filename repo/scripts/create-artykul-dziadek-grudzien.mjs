@@ -60,8 +60,12 @@
  * Briggs (darmowa licencja, sprawdzone, że nie jest to płatny Unsplash+).
  * Figurka, nie kadr sceniczny - zdjęcia z polskich przedstawień należą do
  * teatrów. Kompozycja: tło to ten sam kadr przeskalowany, rozmyty i
- * przygaszony, figurka ostra po prawej, tekst po lewej. Tytuł na grafice jest
- * krótki ("58 Dziadków") celowo: dłuższy rozciągał płytkę na figurkę.
+ * przygaszony, figurka ostra po prawej, tekst po lewej.
+ *   scripts/karta-tytulowa.py <katalog> <kadr> <wynik> "" "Dziadek do orzechów" \
+ *     "5 teatrów, 58 spektakli" 0.58 0 1.0 0.38 0.60
+ * Ostatni parametr to KOLUMNA: tekstowi wolno zająć 60 procent szerokości
+ * kadru. Bez niego płytka pod tytułem wchodziła na figurkę, bo rozmiar liter
+ * liczy się z wysokości i nie wie, że prawa strona ma zostać wolna.
  */
 import { createClient } from '@sanity/client'
 import { readFileSync, existsSync } from 'fs'

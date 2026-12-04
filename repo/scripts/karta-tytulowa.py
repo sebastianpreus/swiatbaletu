@@ -28,6 +28,11 @@ GAMMA = float(sys.argv[9]) if len(sys.argv) > 9 else 1.0
 # Zero znaczy brak. Przy jasnych, gęstych kadrach płytka jest czytelniejsza
 # niż przyciemnianie całego zdjęcia - gasi tylko tyle, ile trzeba pod literami.
 PLYTKA = float(sys.argv[10]) if len(sys.argv) > 10 else 0.0
+# Jaką część szerokości kadru wolno zająć tekstowi, licząc od lewego marginesu.
+# 1.0 to cała dostępna szerokość. Mniej podaje się wtedy, gdy prawa strona
+# kadru ma zostać wolna - na przykład stoi tam postać, na którą nie może
+# wejść płytka pod napisem. Tytuł sam zejdzie z rozmiarem, żeby się zmieścić.
+KOLUMNA = float(sys.argv[11]) if len(sys.argv) > 11 else 1.0
 
 im = Image.open(src).convert("RGB")
 if GAMMA != 1.0:
@@ -59,7 +64,7 @@ f_sub = sans(int(H * 0.047))
 # przy długim tytule w 16:9: "Kto prowadzi polski balet" uciekło kiedyś poza
 # prawą krawędź. Zjeżdżamy więc w dół, dopóki linijka nie zmieści się w kolumnie.
 _pom = ImageDraw.Draw(Image.new("RGB", (1, 1)))
-DOSTEPNA = W - 2 * X
+DOSTEPNA = round((W - 2 * X) * KOLUMNA)
 
 
 def dopasuj(tekst, font, buduj, minimum=12):
