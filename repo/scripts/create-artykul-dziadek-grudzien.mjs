@@ -108,7 +108,11 @@ const blockZLinkiem = (przed, tekstLinku, href, po) => {
   }
 }
 
-const TYTUL = 'Pięćdziesiąt osiem „Dziadków do orzechów". Grudzień należy do jednego baletu'
+// Tytuł prowadzi nazwą spektaklu, nie liczbą - łatwiej go znaleźć i szybciej
+// się skanuje. Świadomie BEZ słowa "wraca": tekst mówi, że "Dziadek" jest
+// najczęściej granym tytułem w kraju, więc zapowiedź powrotu przeczyłaby
+// własnej treści dwa akapity niżej.
+const TYTUL = 'Dziadek do orzechów opanował grudzień. 58 spektakli w pięciu teatrach'
 
 const ZAJAWKA =
   'Od dziś do 16 stycznia polskie teatry zagrają „Dziadka do orzechów" pięćdziesiąt osiem razy, w pięciu miastach. ' +
